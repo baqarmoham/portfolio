@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baqar Bin Sadeq Mohammed — System Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --bg-panel:#11151c;
+    --bg-panel-2:#161b24;
+    --border:#232a35;
+    --border-soft:#1a2029;
+    --text:#e7ecf2;
+    --text-muted:#8a93a3;
+    --text-dim:#4a5361;
+    --cyan:#4cd3ff;
+    --amber:#ffb454;
+    --green:#3ddc84;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--cyan);color:#0a0d12;}
+
+  /* subtle grid texture */
+  .grid-overlay{
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- NAV ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    background:rgba(10,13,18,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .status{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:12px;color:var(--text-muted);
+    letter-spacing:0.06em;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 8px var(--green);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .navlinks{display:flex;gap:22px;font-family:var(--mono);font-size:12px;}
+  .navlinks a{text-decoration:none;color:var(--text-muted);letter-spacing:0.04em;transition:color .2s;position:relative;}
+  .navlinks a:hover{color:var(--cyan);}
+  .navlinks a::before{content:"/";color:var(--border);margin-right:6px;}
+  @media (max-width:760px){ .navlinks{display:none;} }
+
+  section{position:relative;z-index:1;padding:96px 28px;max-width:1100px;margin:0 auto;}
+  .section-tag{
+    font-family:var(--mono);font-size:12px;color:var(--cyan);
+    letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-tag::before{content:"";width:20px;height:1px;background:var(--cyan);}
+  h2{
+    font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,42px);
+    margin:0 0 40px 0;letter-spacing:-0.01em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+    padding-top:60px;padding-bottom:60px;
+  }
+  .terminal{
+    font-family:var(--mono);font-size:13px;color:var(--text-muted);
+    background:var(--bg-panel);border:1px solid var(--border);
+    border-radius:8px;padding:18px 20px;max-width:560px;margin-bottom:40px;
+    box-shadow:0 20px 60px -30px rgba(76,211,255,0.15);
+  }
+  .terminal .tbar{display:flex;gap:6px;margin-bottom:14px;}
+  .terminal .tbar span{width:9px;height:9px;border-radius:50%;background:var(--border);}
+  .term-line{white-space:pre;overflow:hidden;border-right:2px solid var(--cyan);
+    width:0;animation:type 1s steps(40,end) forwards, caret 0.8s step-end infinite;
+  }
+  @keyframes type{to{width: var(--w, 100%);}}
+  @keyframes caret{50%{border-color:transparent;}}
+  .term-out{color:var(--green);}
+  .term-prompt{color:var(--amber);}
+
+  .hero-title{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(38px,7vw,84px);line-height:0.98;letter-spacing:-0.02em;
+    margin:0 0 18px 0;
+  }
+  .hero-title .accent{color:var(--cyan);}
+  .hero-role{
+    font-family:var(--mono);font-size:clamp(14px,2vw,18px);color:var(--text-muted);
+    margin-bottom:36px;max-width:640px;
+  }
+  .hero-role b{color:var(--text);font-weight:500;}
+
+  .stat-row{display:flex;flex-wrap:wrap;gap:14px;}
+  .stat{
+    font-family:var(--mono);border:1px solid var(--border);border-radius:6px;
+    padding:12px 16px;background:var(--bg-panel);min-width:130px;
+  }
+  .stat .num{font-family:var(--display);font-size:24px;color:var(--cyan);font-weight:600;display:block;}
+  .stat .lbl{font-size:11px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase;}
+
+  /* ---------- SYSTEM MAP ---------- */
+  .map-wrap{
+    position:relative;width:100%;
+    height:560px;
+    border:1px solid var(--border-soft);border-radius:12px;
+    background:radial-gradient(circle at 50% 50%, rgba(76,211,255,0.05), transparent 60%);
+    overflow:hidden;
+  }
+  .map-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+  .map-edge{stroke:var(--border);stroke-width:1.4;fill:none;}
+  .map-packet{fill:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));}
+  .node{
+    position:absolute;transform:translate(-50%,-50%);
+    text-align:center;cursor:pointer;
+    font-family:var(--mono);
+  }
+  .node .ring{
+    width:64px;height:64px;border-radius:50%;
+    border:1.5px solid var(--border);background:var(--bg-panel-2);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .25s ease;margin:0 auto 8px auto;
+  }
+  .node .ring svg{width:24px;height:24px;stroke:var(--text-muted);transition:stroke .25s;}
+  .node:hover .ring, .node:focus .ring{
+    border-color:var(--cyan);box-shadow:0 0 20px -4px rgba(76,211,255,0.5);
+    transform:scale(1.08);
+  }
+  .node:hover .ring svg{stroke:var(--cyan);}
+  .node .label{font-size:11px;letter-spacing:0.08em;color:var(--text-muted);text-transform:uppercase;}
+  .node:hover .label{color:var(--text);}
+  .node.center .ring{width:88px;height:88px;border-color:var(--cyan);background:var(--bg-panel);}
+  .node.center .label{color:var(--cyan);font-size:12px;font-weight:600;}
+  .node.center{cursor:default;}
+  .node.center:hover .ring{transform:none;box-shadow:0 0 30px -6px rgba(76,211,255,0.4);}
+
+  /* traceroute fallback (mobile) */
+  .trace{display:none;font-family:var(--mono);}
+  .trace .hop{
+    display:flex;align-items:center;gap:16px;padding:16px 0;
+    border-bottom:1px solid var(--border-soft);text-decoration:none;color:var(--text);
+  }
+  .trace .hop .n{color:var(--text-dim);width:24px;color:var(--text-muted);}
+  .trace .hop .arrow{color:var(--cyan);}
+  .trace .hop:hover{color:var(--cyan);}
+  @media (max-width:700px){
+    .map-wrap{display:none;}
+    .trace{display:block;}
+  }
+
+  /* ---------- CARDS / PANELS ---------- */
+  .panel{
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;
+    padding:28px 30px;margin-bottom:20px;
+    transition:border-color .2s;
+  }
+  .panel:hover{border-color:#2c3644;}
+  .panel-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:10px;}
+  .panel-title{font-family:var(--display);font-size:20px;font-weight:600;}
+  .panel-meta{font-family:var(--mono);font-size:12px;color:var(--amber);white-space:nowrap;}
+  .panel-sub{font-family:var(--mono);font-size:12px;color:var(--text-muted);margin-bottom:14px;}
+  ul.bullets{margin:0;padding-left:18px;color:var(--text-muted);font-size:14.5px;}
+  ul.bullets li{margin-bottom:8px;}
+  ul.bullets li::marker{color:var(--cyan);}
+
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .tag{
+    font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px;
+    border:1px solid var(--border);color:var(--text-muted);
+  }
+
+  /* ---------- SKILLS PORT SCAN ---------- */
+  .scan-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;}
+  .scan-table th{
+    text-align:left;color:var(--text-dim);color:var(--text-muted);font-weight:500;
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:10px 12px;border-bottom:1px solid var(--border);
+  }
+  .scan-table td{padding:14px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top;}
+  .scan-table tr:last-child td{border-bottom:none;}
+  .port{color:var(--cyan);}
+  .svc{color:var(--text);font-weight:500;}
+  .openstate{color:var(--green);}
+  .items{color:var(--text-muted);}
+
+  /* ---------- CERTS ---------- */
+  .cert-row{display:flex;flex-wrap:wrap;gap:16px;}
+  .cert{
+    flex:1 1 260px;border:1px dashed var(--border);border-radius:10px;
+    padding:20px;position:relative;
+  }
+  .cert::before{
+    content:"VERIFIED";position:absolute;top:14px;right:14px;
+    font-family:var(--mono);font-size:9px;color:var(--green);
+    border:1px solid var(--green);border-radius:20px;padding:2px 8px;letter-spacing:0.08em;
+  }
+  .cert .cname{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:6px;padding-right:70px;}
+  .cert .cdate{font-family:var(--mono);font-size:12px;color:var(--text-muted);}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    border-top:1px solid var(--border-soft);padding:70px 28px 40px;
+    font-family:var(--mono);
+  }
+  .contact-cmd{
+    max-width:1100px;margin:0 auto;
+  }
+  .contact-cmd .line{font-size:14px;margin-bottom:10px;color:var(--text-muted);}
+  .contact-cmd .flag{color:var(--amber);}
+  .contact-cmd .val a{color:var(--cyan);text-decoration:none;border-bottom:1px solid transparent;}
+  .contact-cmd .val a:hover{border-bottom-color:var(--cyan);}
+  .foot-note{max-width:1100px;margin:40px auto 0;font-size:11px;color:var(--text-dim);color:#4a5361;letter-spacing:0.04em;}
+
+  .fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .fade-in{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<div class="topbar">
+  <div class="status"><span class="dot"></span>STATUS: ONLINE — OAKVILLE, ON</div>
+  <nav class="navlinks">
+    <a href="#map">system map</a>
+    <a href="#education">education</a>
+    <a href="#experience">experience</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#certs">certs</a>
+    <a href="#contact">contact</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="terminal">
+    <div class="tbar"><span></span><span></span><span></span></div>
+    <div><span class="term-prompt">$</span> whoami</div>
+    <div class="term-out">baqar_bin_sadeq_mohammed</div>
+    <div style="margin-top:10px;"><span class="term-prompt">$</span> status --current</div>
+    <div class="term-out">Software Developer × Network Engineer × Cybersecurity Student</div>
+  </div>
+
+  <h1 class="hero-title">BAQAR BIN SADEQ<br><span class="accent">MOHAMMED</span></h1>
+  <p class="hero-role">
+    Software Development &amp; Network Engineering graduate now pursuing an
+    <b>Honours Bachelor of Information Sciences (Cybersecurity)</b> at Sheridan College —
+    building security-conscious, production-ready software and mentoring the next
+    batch of developers along the way.
+  </p>
+
+  <div class="stat-row">
+    <div class="stat"><span class="num">3.70</span><span class="lbl">GPA / 4.0</span></div>
+    <div class="stat"><span class="num">150+</span><span class="lbl">Club Members Led</span></div>
+    <div class="stat"><span class="num">2</span><span class="lbl">Flagship Projects</span></div>
+    <div class="stat"><span class="num">3</span><span class="lbl">Certifications</span></div>
+  </div>
+</section>
+
+<!-- SYSTEM MAP -->
+<section id="map">
+  <div class="section-tag fade-in">system map</div>
+  <h2 class="fade-in">Trace the route through my work</h2>
+  <div class="map-wrap fade-in" id="mapWrap">
+    <svg id="mapSvg"></svg>
+    <div class="node center" id="nodeCenter">
+      <div class="ring">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg>
+      </div>
+      <div class="label">BAQAR</div>
+    </div>
+  </div>
+
+  <!-- mobile fallback -->
+  <div class="trace fade-in">
+    <a class="hop" href="#education"><span class="n">01</span><span class="arrow">→</span> Education</a>
+    <a class="hop" href="#experience"><span class="n">02</span><span class="arrow">→</span> Experience</a>
+    <a class="hop" href="#projects"><span class="n">03</span><span class="arrow">→</span> Projects</a>
+    <a class="hop" href="#skills"><span class="n">04</span><span class="arrow">→</span> Skills</a>
+    <a class="hop" href="#certs"><span class="n">05</span><span class="arrow">→</span> Certifications</a>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag fade-in">education</div>
+  <h2 class="fade-in">Academic path</h2>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">Honours Bachelor of Information Sciences (Cybersecurity)</div>
+      <div class="panel-meta">May 2026 — Present</div>
+    </div>
+    <div class="panel-sub">Sheridan College, Oakville, Ontario</div>
+    <ul class="bullets">
+      <li>Continuing studies focused on cybersecurity principles, secure systems design, threat analysis, and applied information sciences — building on a foundation in software development and network engineering.</li>
+    </ul>
+  </div>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">Software Development &amp; Network Engineering — Advanced Diploma</div>
+      <div class="panel-meta">Jan 2023 — Dec 2025</div>
+    </div>
+    <div class="panel-sub">Sheridan College, Brampton, Ontario · GPA 3.70 / 4.0</div>
+    <ul class="bullets">
+      <li>Completed coursework in Enterprise Java Development, Systems Development Methodologies, Computer and Network Security, Database Design and Implementation, and Computer Architecture — with hands-on labs in network hardening, access control, and secure system design.</li>
+      <li>Founded and led a 150+ member programming club from the ground up, organizing weekly workshops and mentoring members on programming fundamentals.</li>
+      <li>Led a group research initiative evaluating chatbot architectures across multiple AI algorithms, presenting findings and design trade-offs to peers and faculty.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag fade-in">experience</div>
+  <h2 class="fade-in">Work log</h2>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">Web Developer</div>
+      <div class="panel-meta">Dec 2025 — May 2026</div>
+    </div>
+    <div class="panel-sub">Digitization Pros · Remote / Oakville, ON</div>
+    <ul class="bullets">
+      <li>Developed and maintained e-commerce web applications using JavaScript, PHP, SQL, HTML, CSS, and Liquid.</li>
+      <li>Implemented dynamic UI components, responsive layouts, and interactive features to enhance functionality and user experience.</li>
+      <li>Integrated custom product displays, collection management features, and API-driven components across multiple client projects.</li>
+      <li>Used Java for custom integrations and backend support tasks, and worked with JSON/REST APIs to exchange data with external services.</li>
+      <li>Handled debugging, testing, and performance optimization for cross-browser compatibility and mobile responsiveness.</li>
+      <li>Managed version control and deployment workflows with Git and GitHub, collaborating with cross-functional teams to resolve technical issues and ship production-ready enhancements.</li>
+    </ul>
+  </div>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">Applied Computing Tutor</div>
+      <div class="panel-meta">Jan 2024 — Apr 2024</div>
+    </div>
+    <div class="panel-sub">Sheridan College, Brampton, Ontario</div>
+    <ul class="bullets">
+      <li>Led interactive tutoring sessions each week for students across multiple applied computing courses.</li>
+      <li>Built customized learning materials and practice exercises tailored to individual student needs.</li>
+      <li>Delivered one-on-one guidance on coursework and projects, helping students resolve technical roadblocks.</li>
+      <li>Assessed performance and delivered targeted feedback, adjusting teaching strategies to improve outcomes.</li>
+      <li>Partnered with faculty to align tutoring content with industry standards and emerging trends.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag fade-in">projects</div>
+  <h2 class="fade-in">Things I've built</h2>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">AI-Powered Interior Design Assistant</div>
+    </div>
+    <div class="panel-sub">Sheridan College, Brampton, Ontario</div>
+    <ul class="bullets">
+      <li>Trained a generative AI model to produce interior layout and style recommendations from room images and user preferences, applying computer vision for spatial analysis.</li>
+      <li>Integrated OpenCV for automated room dimension and furniture detection, enabling context-aware layout suggestions.</li>
+      <li>Built a responsive React front end with a Node.js backend, letting users upload room photos, adjust style parameters, and view AI-generated recommendations in real time.</li>
+    </ul>
+    <div class="tag-row">
+      <span class="tag">Python</span><span class="tag">TensorFlow/PyTorch</span><span class="tag">OpenCV</span>
+      <span class="tag">Stable Diffusion</span><span class="tag">React</span><span class="tag">Node.js</span>
+    </div>
+  </div>
+
+  <div class="panel fade-in">
+    <div class="panel-head">
+      <div class="panel-title">Discord Clone</div>
+    </div>
+    <div class="panel-sub">Sheridan College, Brampton, Ontario</div>
+    <ul class="bullets">
+      <li>Built real-time messaging using Socket.io, applying WebSocket communication and event handling for instantaneous interactions.</li>
+      <li>Engineered database management with Prisma ORM and MySQL on PlanetScale for efficient, scalable, secure data operations.</li>
+      <li>Designed a responsive, polished UI with TailwindCSS and ShadcnUI for an engaging user experience.</li>
+    </ul>
+    <div class="tag-row">
+      <span class="tag">Socket.io</span><span class="tag">Prisma ORM</span><span class="tag">MySQL</span>
+      <span class="tag">PlanetScale</span><span class="tag">TailwindCSS</span><span class="tag">ShadcnUI</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag fade-in">skills</div>
+  <h2 class="fade-in">Port scan results</h2>
+  <div class="panel fade-in" style="overflow-x:auto;">
+    <table class="scan-table">
+      <thead><tr><th>Port</th><th>Service</th><th>State</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td class="port">22</td><td class="svc">Languages</td><td class="openstate">open</td>
+          <td class="items">Java, JavaFX, Python, JavaScript, PHP, C#, R, Shell/Bash, Swift (SwiftUI), HTML, CSS, XML</td></tr>
+        <tr><td class="port">80</td><td class="svc">Frameworks</td><td class="openstate">open</td>
+          <td class="items">React Native, Node.js, Selenium, Spring Security (MVC concepts), AngularJS</td></tr>
+        <tr><td class="port">3306</td><td class="svc">Databases</td><td class="openstate">open</td>
+          <td class="items">PL/SQL, MySQL, Oracle, MS SQL Server, JSON, MongoDB, Firebase, NoSQL, Docker</td></tr>
+        <tr><td class="port">161</td><td class="svc">Networking</td><td class="openstate">open</td>
+          <td class="items">VLAN, TCP/IP, DNS, IP Subnetting, Cisco Routers, WAN, ICMP, LAN, ACL, Wireshark</td></tr>
+        <tr><td class="port">443</td><td class="svc">Software &amp; Tools</td><td class="openstate">open</td>
+          <td class="items">NetBeans, Twine, Microsoft Office Suite, SQL Server, PowerBI, Git, Visual Studio, Salesforce, Jira, Bitbucket</td></tr>
+        <tr><td class="port">8080</td><td class="svc">Other</td><td class="openstate">open</td>
+          <td class="items">Agile (Scrum/Kanban), JUnit, AWS (Load Balancing, VPN, NAT), REST/SOAP, Web API</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="section-tag fade-in">certifications</div>
+  <h2 class="fade-in">Clearance badges</h2>
+  <div class="cert-row fade-in">
+    <div class="cert"><div class="cname">CISCO Ethical Hacker</div><div class="cdate">November 2023</div></div>
+    <div class="cert"><div class="cname">Introduction to Cyber Security — Cisco</div><div class="cdate">September 2023</div></div>
+    <div class="cert"><div class="cname">Microsoft Power Platform Fundamentals</div><div class="cdate">August 2024</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="section-tag fade-in">contact</div>
+  <div class="contact-cmd fade-in">
+    <div class="line"><span class="flag">$ contact</span> --reach-out</div>
+    <div class="line"><span class="flag">--email</span> <span class="val"><a href="mailto:baqarsadeq786@gmail.com">baqarsadeq786@gmail.com</a></span></div>
+    <div class="line"><span class="flag">--phone</span> <span class="val">(437) 661-3604</span></div>
+    <div class="line"><span class="flag">--linkedin</span> <span class="val"><a href="https://www.linkedin.com/in/mohammed-baqar-40b828252/" target="_blank" rel="noopener">linkedin.com/in/mohammed-baqar</a></span></div>
+    <div class="line"><span class="flag">--location</span> <span class="val">Oakville, ON, Canada</span></div>
+  </div>
+  <div class="foot-note">© 2026 Baqar Bin Sadeq Mohammed. Built with a bit of terminal nostalgia.</div>
+</footer>
+
+<script>
+  // fade-in on scroll
+  const faders = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.12});
+  faders.forEach(f=>io.observe(f));
+
+  // network system map
+  const nodes = [
+    {id:'education', label:'Education', href:'#education', icon:'M4 8l8-4 8 4-8 4-8-4zm0 0v6l8 4 8-4V8'},
+    {id:'experience', label:'Experience', href:'#experience', icon:'M4 7h16v12H4zM8 7V5a2 2 0 012-2h4a2 2 0 012 2v2'},
+    {id:'projects', label:'Projects', href:'#projects', icon:'M4 4h7l2 3h7v11H4z'},
+    {id:'skills', label:'Skills', href:'#skills', icon:'M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'},
+    {id:'certs', label:'Certs', href:'#certs', icon:'M12 3l2.6 2 3.3.3 1 3.1 2.6 2-1.6 3 1.6 3-2.6 2-1 3.1-3.3.3L12 23l-2.6-2-3.3-.3-1-3.1-2.6-2 1.6-3-1.6-3 2.6-2 1-3.1 3.3-.3z'}
+  ];
+
+  const wrap = document.getElementById('mapWrap');
+  const svg = document.getElementById('mapSvg');
+  const centerEl = document.getElementById('nodeCenter');
+  let nodeEls = [];
+
+  function buildNodes(){
+    nodeEls.forEach(n=>n.el.remove());
+    nodeEls = [];
+    nodes.forEach(n=>{
+      const el = document.createElement('a');
+      el.className='node';
+      el.href = n.href;
+      el.innerHTML = `<div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${n.icon}"/></svg></div><div class="label">${n.label}</div>`;
+      wrap.appendChild(el);
+      nodeEls.push({...n, el});
+    });
+    layout();
+  }
+
+  function layout(){
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    const cx = w/2, cy = h/2;
+    const radius = Math.min(w,h)*0.36;
+    centerEl.style.left = cx+'px';
+    centerEl.style.top = cy+'px';
+
+    let svgMarkup = '';
+    nodeEls.forEach((n,i)=>{
+      const angle = (-90 + i*(360/nodeEls.length)) * Math.PI/180;
+      const x = cx + radius*Math.cos(angle);
+      const y = cy + radius*Math.sin(angle);
+      n.el.style.left = x+'px';
+      n.el.style.top = y+'px';
+      n.x = x; n.y = y;
+      const edgeId = 'edge'+i;
+      svgMarkup += `<path id="${edgeId}" class="map-edge" d="M${cx},${cy} L${x},${y}"/>`;
+    });
+    svg.innerHTML = svgMarkup;
+
+    // animated packets traveling along edges
+    nodeEls.forEach((n,i)=>{
+      const path = document.getElementById('edge'+i);
+      const packet = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      packet.setAttribute('r','3');
+      packet.setAttribute('class','map-packet');
+      svg.appendChild(packet);
+      const anim = document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
+      anim.setAttribute('dur', (3.5 + i*0.6)+'s');
+      anim.setAttribute('repeatCount','indefinite');
+      anim.setAttribute('path', path.getAttribute('d'));
+      anim.setAttribute('begin', (i*0.4)+'s');
+      packet.appendChild(anim);
+    });
+  }
+
+  buildNodes();
+  window.addEventListener('resize', ()=>{ layout(); });
+</script>
+
+</body>
+</html>
